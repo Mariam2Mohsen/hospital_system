@@ -1,0 +1,104 @@
+@keyframes pulse-float {
+    0%, 100% { transform: scale(1) translate(0, 0); opacity: 0.6; }
+    50% { transform: scale(1.05) translate(5px, 5px); opacity: 0.8; }
+  }
+  @keyframes gradient-shift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  /* Main Section & Background Blur Decorations */
+  .hero-section {
+    padding-top: 6rem;
+    padding-bottom: 6rem;
+    background: #f0f8ff; /* Light, cool background */
+    overflow: hidden;
+  }
+  .blur-dot {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    z-index: 0;
+    opacity: 0.5;
+  }
+  .dot-tl {
+    top: -50px;
+    left: -50px;
+    width: 300px;
+    height: 300px;
+    background: linear-gradient(135deg, #20c997, #0dcaf0);
+    animation: pulse-float 8s infinite ease-in-out;
+  }
+  .dot-br {
+    bottom: -50px;
+    right: -50px;
+    width: 300px;
+    height: 300px;
+    background: linear-gradient(135deg, #0d6efd, #6610f2);
+    animation: pulse-float 8s infinite ease-in-out;
+    animation-delay: 1s;
+  }
+  
+  /* Text Gradient for H1 */
+  .title-gradient-text {
+    background: linear-gradient(90deg, #20c997, #0dcaf0, #0d6efd);
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gradient-shift 6s ease infinite;
+    display: inline-block; /* Essential for background-clip to work */
+  }
+
+  /* Gradient Button Styling */
+  .btn-gradient {
+    position: relative;
+    overflow: hidden;
+    padding: 1rem 2rem;
+    border-radius: 1.5rem; /* rounded-3 */
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: white !important;
+    background: linear-gradient(90deg, #20c997, #0dcaf0, #0d6efd);
+    box-shadow: 0 10px 25px rgba(32, 201, 151, 0.4);
+    transition: all 0.3s ease;
+    border: none;
+  }
+  .btn-gradient:hover {
+    box-shadow: 0 12px 30px rgba(32, 201, 151, 0.6);
+    transform: translateY(-2px);
+  }
+
+
+
+  .card-floating:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+  }
+
+  /* Responsive Image Height */
+  .hero-image {
+    height: 400px;
+  }
+  @media (min-width: 992px) { /* lg breakpoint */
+    .hero-image {
+      height: 600px;
+      z-index:2;
+    }
+  }
+
+  /* Tag style */
+  .tag-pill {
+    background: rgba(255, 255, 255, 0.8);
+    border: 1px solid #20c9974d;
+    color: #20c997;
+    font-size: 0.875rem; /* small */
+    padding: 0.5rem 1rem;
+    border-radius: 9999px; /* rounded-pill */
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+  }
+
+  /* Play Button Hover Effect */
+  .play-button:hover .play-icon-wrapper {
+    transform: scale(1.15);
+  }

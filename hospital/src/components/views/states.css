@@ -1,0 +1,54 @@
+.stats-background {
+    background-image: url('https://images.unsplash.com/photo-1720180244462-648c13ee01e5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxob3NwaXRhbCUyMG1vZGVybiUyMGludGVyaW9yfGVufDF8fHx8MTc2NDkxNTcwMXww&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed; /* bg-fixed equivalent */
+  }
+  .stats-overlay {
+    background: linear-gradient(to bottom right, rgba(20, 94, 102, 0.95), rgba(0, 188, 212, 0.95), rgba(33, 150, 243, 0.95)); /* Dark Teal/Cyan/Blue overlay */
+  }
+  .stats-pattern {
+    background-image: radial-gradient(circle at 2px 2px, rgba(255,255,255,0.1) 1px, transparent 0);
+    background-size: 48px 48px;
+  }
+
+  /* Icon and Glow Styles */
+  .stat-icon-container {
+    width: 80px;
+    height: 80px;
+    border-radius: 1.5rem; /* rounded-3xl */
+    background-color: rgba(255, 255, 255, 0.1); /* white/10 */
+    backdrop-filter: blur(12px); /* backdrop-blur-xl */
+    border: 1px solid rgba(255, 255, 255, 0.2); /* border-white/20 */
+    transition: all 0.5s ease;
+  }
+  .stat-icon-glow {
+    position: absolute;
+    inset: 0;
+    border-radius: 1.5rem;
+    filter: blur(25px); /* blur-2xl */
+    opacity: 0.4;
+    transition: opacity 0.5s ease;
+  }
+  .stat-item:hover .stat-icon-glow {
+    opacity: 0.6; /* group-hover:opacity-60 */
+  }
+  .stat-item:hover .stat-icon-container {
+    transform: scale(1.1) rotate(6deg); /* group-hover:scale-110 group-hover:rotate-6 */
+  }
+  .stat-item:hover .stat-value {
+    transform: scale(1.1); /* group-hover:scale-110 */
+  }
+  
+  /* Gradient Classes for Text and Glow */
+  .grad-1-bg { background: linear-gradient(to right, #20c997, #0dcaf0); } /* teal-500 to cyan-500 */
+  .grad-2-bg { background: linear-gradient(to right, #0dcaf0, #0d6efd); } /* cyan-500 to blue-500 */
+  .grad-3-bg { background: linear-gradient(to right, #0d6efd, #6610f2); } /* blue-500 to indigo-500 */
+  .grad-4-bg { background: linear-gradient(to right, #6610f2, #6f42c1); } /* indigo-500 to purple-500 */
+  
+  .stat-value {
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    transition: transform 0.3s ease;
+    display: inline-block;
+  }

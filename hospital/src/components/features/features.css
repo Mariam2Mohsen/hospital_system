@@ -1,0 +1,45 @@
+
+  .grad-1-bg { background: linear-gradient(to right, #00BFA5, #00BCD4, #2196F3); }
+  .grad-1-accent { background: linear-gradient(to bottom right, #F0FFFF, #E0FFFF); }
+  .grad-2-bg { background: linear-gradient(to right, #00BCD4, #2196F3, #5B3C88); }
+  .grad-2-accent { background: linear-gradient(to bottom right, #E0FFFF, #D0E0FF); }
+  .grad-3-bg { background: linear-gradient(to right, #2196F3, #5B3C88, #9C27B0); }
+  .grad-3-accent { background: linear-gradient(to bottom right, #D0E0FF, #E0D0FF); }
+  .grad-4-bg { background: linear-gradient(to right, #9C27B0, #E91E63, #F44336); }
+  .grad-4-accent { background: linear-gradient(to bottom right, #E0D0FF, #FFD0E0); }
+
+  .feature-icon-box {
+      width: 64px;
+      height: 64px;
+      border-radius: 0.75rem; 
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.5s ease;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  }
+  .feature-card {
+      transition: all 0.5s ease;
+      position: relative;
+      border: 1px solid #dee2e6; /* Bootstrap border color */
+      overflow: hidden;
+      z-index: 2;
+  }
+  .feature-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+      border-color: transparent !important;
+  }
+  .card-accent-hover {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      transform: scaleX(0);
+      transition: transform 0.5s ease;
+      transform-origin: left;
+  }
+  .feature-card:hover .card-accent-hover {
+      transform: scaleX(1);
+  }

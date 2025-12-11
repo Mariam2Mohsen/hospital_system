@@ -1,0 +1,149 @@
+--- Global Styles for Services --- */ .service-title-gradient {
+    background: linear-gradient(to right, #00BFA5, #00BCD4, #2196F3);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Base card styles for hover effects */
+.service-card {
+    transition: all 0.5s ease;
+    position: relative;
+    border: 1px solid #e9ecef;
+    /* Bootstrap subtle border */
+    overflow: hidden;
+    border-radius: 1.5rem;
+    /* rounded-3xl equivalent */
+    cursor: pointer;
+}
+
+.service-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.175) !important;
+    /* shadow-2xl equivalent */
+    border-color: transparent !important;
+}
+
+.service-icon-box {
+    width: 56px;
+    /* w-14 */
+    height: 56px;
+    /* h-14 */
+    border-radius: 0.75rem;
+    /* rounded-2xl */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.5s ease;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.service-card:hover .service-icon-box {
+    transform: scale(1.1) rotate(6deg);
+    /* group-hover:scale-110 group-hover:rotate-6 */
+}
+
+/* Hover Accent Line */
+.card-accent-hover {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    transform: scaleX(0);
+    transition: transform 0.5s ease;
+    transform-origin: left;
+}
+
+.service-card:hover .card-accent-hover {
+    transform: scaleX(1);
+}
+
+/* Background Blur Decorations */
+.bg-blur-deco-1 {
+    position: absolute;
+    top: 5rem;
+    right: 0;
+    width: 24rem;
+    height: 24rem;
+    background: radial-gradient(circle, rgba(6, 182, 212, 0.1) 0%, rgba(20, 184, 166, 0.1) 100%);
+    border-radius: 9999px;
+    filter: blur(50px);
+}
+
+.bg-blur-deco-2 {
+    position: absolute;
+    bottom: 5rem;
+    left: 0;
+    width: 24rem;
+    height: 24rem;
+    background: radial-gradient(circle, rgba(99, 102, 241, 0.1) 0%, rgba(59, 130, 246, 0.1) 100%);
+    border-radius: 9999px;
+    filter: blur(50px);
+}
+
+
+.grad-1-bg {
+    background: linear-gradient(to right, #EF4444, #EC4899);
+}
+
+.grad-2-bg {
+    background: linear-gradient(to right, #9333EA, #4F46E5);
+}
+
+.grad-3-bg {
+    background: linear-gradient(to right, #F97316, #F59E0B);
+}
+
+.grad-4-bg {
+    background: linear-gradient(to right, #06B6D4, #3B82F6);
+}
+
+.grad-5-bg {
+    background: linear-gradient(to right, #10B981, #059669);
+}
+
+.grad-6-bg {
+    background: linear-gradient(to right, #F43F5E, #EF4444);
+}
+
+.grad-7-bg {
+    background: linear-gradient(to right, #EC4899, #F43F5E);
+}
+
+.grad-8-bg {
+    background: linear-gradient(to right, #3B82F6, #4F46E5);
+}
+
+/* Hover Background Overlay (bg-*-50 equivalent) */
+.bg-1-light {
+    background-color: #FEF2F2;
+}
+
+.bg-2-light {
+    background-color: #FAF5FF;
+}
+
+.bg-3-light {
+    background-color: #FFF7ED;
+}
+
+.bg-4-light {
+    background-color: #ECFEFF;
+}
+
+.bg-5-light {
+    background-color: #F0FFF4;
+}
+
+.bg-6-light {
+    background-color: #FFF1F2;
+}
+
+.bg-7-light {
+    background-color: #FDF2F8;
+}
+
+.bg-8-light {
+    background-color: #EFF6FF;
+}

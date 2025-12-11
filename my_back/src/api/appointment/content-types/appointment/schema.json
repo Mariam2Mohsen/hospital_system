@@ -1,0 +1,45 @@
+{
+  "kind": "collectionType",
+  "collectionName": "appointments",
+  "info": {
+    "singularName": "appointment",
+    "pluralName": "appointments",
+    "displayName": "appointment"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "appointmentDate": {
+      "type": "datetime",
+      "required": true
+    },
+    "ReasonForVisit": {
+      "type": "text",
+      "required": true
+    },
+    "statusStatement": {
+      "type": "enumeration",
+      "required": true,
+      "enum": [
+        "Pending",
+        "Confirmed",
+        "Completed",
+        "Canceled"
+      ]
+    },
+    "patient": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::patient.patient",
+      "inversedBy": "appointments"
+    },
+    "doctors": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::doctor.doctor",
+      "inversedBy": "appointments"
+    }
+  }
+}

@@ -1,0 +1,160 @@
+.bg-appointment-section {
+    background: linear-gradient(to bottom right, #f8f9fa, #ffffff, #f8f9fa); /* from-gray-50 via-white to-gray-50 */
+    padding-top: 6rem !important; /* py-24 equivalent */
+    padding-bottom: 6rem !important; /* py-24 equivalent */
+  }
+
+  /* Decorative Blurs */
+  .blur-top-right {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 500px;
+    height: 500px;
+    background: linear-gradient(to bottom right, rgba(20, 184, 166, 0.2), rgba(6, 182, 212, 0.2));
+    border-radius: 50%;
+    filter: blur(50px);
+    z-index: 0;
+  }
+  .blur-bottom-left {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 500px;
+    height: 500px;
+    background: linear-gradient(to bottom right, rgba(66, 153, 225, 0.2), rgba(153, 102, 255, 0.2));
+    border-radius: 50%;
+    filter: blur(50px);
+    z-index: 0;
+  }
+
+  /* Header Title Gradient */
+  .title-gradient-text {
+      background: linear-gradient(to right, #00BFA5, #00BCD4, #2196F3);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 700;
+  }
+
+  /* Form Card Styling (Glassmorphism + Border Glow) */
+  .form-card {
+    background-color: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+    border-radius: 2.5rem; /* Large radius */
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+  .form-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom right, #20c997, #0dcaf0, #0d6efd);
+    border-radius: 2.5rem;
+    filter: blur(20px);
+    opacity: 0.2;
+    z-index: -1;
+  }
+  
+  /* Form Input Styling */
+  .form-control-custom, .form-select-custom {
+    padding-left: 3rem !important; /* For icon spacing */
+    padding-top: 1rem !important;
+    padding-bottom: 1rem !important;
+    border: 2px solid #e9ecef;
+    border-radius: 1rem; /* rounded-2xl */
+    transition: all 0.2s ease;
+    background-color: rgba(255, 255, 255, 0.5); /* bg-white/50 */
+  }
+  .form-control-custom:focus, .form-select-custom:focus {
+    box-shadow: 0 0 0 0.25rem rgba(32, 201, 151, 0.25); /* Custom teal focus ring */
+    border-color: #20c997; /* Teal border */
+    outline: none;
+    background-color: rgba(255, 255, 255, 0.9);
+  }
+
+  /* Input Icon Positioning */
+  .input-icon-wrapper .form-control-custom, .input-icon-wrapper textarea {
+      padding-left: 3rem !important;
+  }
+  .input-icon {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 20px;
+    height: 20px;
+    color: #adb5bd; /* gray-400 */
+    transition: color 0.2s;
+    pointer-events: none;
+  }
+  .input-icon-wrapper:focus-within .input-icon {
+    color: #20c997; /* teal-500 on focus */
+  }
+  .input-icon-textarea {
+    top: 1rem;
+    transform: translateY(0);
+  }
+
+  /* Benefit Icon Styles */
+  .benefit-icon-wrapper {
+    position: relative;
+  }
+  .benefit-icon-glow {
+    position: absolute;
+    inset: 0;
+    border-radius: 1rem;
+    filter: blur(10px);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  .benefit-item:hover .benefit-icon-glow {
+    opacity: 0.5;
+  }
+  .benefit-icon-box {
+    width: 56px;
+    height: 56px;
+    border-radius: 1rem;
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15) !important;
+    transition: transform 0.3s ease;
+  }
+  .benefit-item:hover .benefit-icon-box {
+    transform: scale(1.1);
+  }
+
+  /* Gradients for Benefit Icons */
+  .grad-1-bg { background: linear-gradient(to right, #20c997, #0dcaf0); } /* teal-500 to cyan-500 */
+  .grad-2-bg { background: linear-gradient(to right, #0dcaf0, #0d6efd); } /* cyan-500 to blue-500 */
+  .grad-3-bg { background: linear-gradient(to right, #0d6efd, #6610f2); } /* blue-500 to indigo-500 */
+
+  /* Button Styling */
+  .btn-gradient {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(to right, #20c997, #0dcaf0, #0d6efd);
+    border: none;
+    padding: 1rem 1.5rem;
+    border-radius: 1rem;
+    font-size: 1.125rem;
+    font-weight: 600;
+    box-shadow: 0 0.5rem 1rem rgba(32, 201, 151, 0.4);
+    transition: all 0.3s ease;
+  }
+  .btn-gradient:hover {
+    box-shadow: 0 0.5rem 1.5rem rgba(32, 201, 151, 0.6);
+    transform: scale(1.02);
+  }
+  .btn-gradient::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, #0d6efd, #0dcaf0, #20c997); /* Reverse gradient on hover */
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 0;
+  }
+  .btn-gradient:hover::before {
+    opacity: 1;
+  }
+  .btn-gradient span {
+    position: relative;
+    z-index: 10;
+  }

@@ -1,0 +1,33 @@
+# General
+node_modules/
+.DS_Store
+dist/
+build/
+.env
+.env.production
+.env.development
+!.env.example
+.tmp/
+.strapi/
+public/uploads/
+!public/uploads/.gitkeep
+coverage/
+.vscode/
+.idea/
+*.log
+
+# Backend specific
+*.sqlite
+*.sqlite3
+exports/
+license.txt
+.strapi-updater.json
+.strapi-cloud.json
+my_back/.env
+my_back/dist/
+my_back/build/
+
+# Frontend specific
+hospital/dist/
+hospital/dist-ssr/
+*.local

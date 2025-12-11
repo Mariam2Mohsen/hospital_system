@@ -1,0 +1,95 @@
+// src/StrapiApi.jsx
+
+import axios from "axios";
+const API_URL = "http://127.0.0.1:1337/api";
+
+const strapiAPI = axios.create({
+  baseURL: API_URL,
+  headers: {
+    'Content-Type': 'application/json',
+  },
+});
+
+// Request interceptor - log requests for debugging
+strapiAPI.interceptors.request.use(
+  (config) => {
+    const token = localStorage.getItem('authToken');
+    if (token && !config.headers.Authorization) {
+      config.headers.Authorization = `Bearer ${token}`;
+    }
+
+    // Log request details for debugging
+    console.log(`🔵 API Request: ${config.method?.toUpperCase()} ${config.url}`, {
+      hasAuth: !!config.headers.Authorization,
+      params: config.params,
+    });
+
+    return config;
+  },
+  (error) => {
+    console.error('🔴 Request Error:', error);
+    return Promise.reject(error);
+  }
+);
+
+// Response interceptor - handle errors globally
+strapiAPI.interceptors.response.use(
+  (response) => {
+    console.log(`✅ API Response: ${response.config.url}`, {
+      status: response.status,
+      dataLength: response.data?.data?.length || 'N/A'
+    });
+    return response;
+  },
+  (error) => {
+    if (error.response) {
+      const status = error.response.status;
+      const url = error.response.config?.url;
+
+      console.error(`❌ API Error ${status}: ${url}`, {
+        message: error.response.data?.error?.message,
+        details: error.response.data?.error?.details,
+        hasAuth: !!error.response.config?.headers?.Authorization
+      });
+
+      // Handle specific global error cases
+      if (status === 401) {
+        console.warn('⚠️ Unauthorized - Token may be invalid or expired');
+        // Optional: Auto-logout on 401
+        // localStorage.removeItem('authToken');
+        // window.location.href = '/login';
+      } else if (status === 403) {
+        console.error('⚠️ 403 Forbidden - Check Strapi permissions:', {
+          endpoint: url,
+          hasToken: !!error.response.config?.headers?.Authorization,
+          hint: 'Go to Strapi Admin → Settings → Roles and check permissions'
+        });
+      }
+    } else if (error.request) {
+      console.error('🌐 Network Error - No response received:', error.message);
+    } else {
+      console.error('❌ Error:', error.message);
+    }
+
+    return Promise.reject(error);
+  }
+);
+
+export const setAuthToken = (token) => {
+  if (token) {
+    strapiAPI.defaults.headers.common['Authorization'] = `Bearer ${token}`;
+    localStorage.setItem('authToken', token);
+    console.log('🔐 Auth token set');
+  } else {
+    delete strapiAPI.defaults.headers.common['Authorization'];
+    localStorage.removeItem('authToken');
+    console.log('🔓 Auth token removed');
+  }
+};
+
+const token = localStorage.getItem('authToken');
+if (token) {
+  setAuthToken(token);
+}
+
+export default strapiAPI;

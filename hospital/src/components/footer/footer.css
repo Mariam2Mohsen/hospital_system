@@ -1,0 +1,58 @@
+/* Deep Blue Background (Matching the Nav) */
+            .bg-deep-blue {
+                background-color: #0d2c4e !important;
+            }
+
+            /* Custom Turquoise Color */
+            .text-hf-turquoise {
+                color: #00bcd4 !important;
+            }
+
+            .bg-hf-turquoise {
+                background-color: #00bcd4 !important;
+            }
+
+            /* Social Icons & Contact Boxes: Hover effect */
+            .icon-box {
+                width: 44px;
+                height: 44px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border-radius: 0.5rem; /* rounded-3 */
+                background-color: rgba(255, 255, 255, 0.05);
+                transition: all 0.3s ease;
+                border: 1px solid rgba(255, 255, 255, 0.1);
+            }
+            
+            .icon-box:hover {
+                background-color: #00bcd4 !important; /* Turquoise on hover */
+                color: #fff !important;
+                transform: translateY(-2px);
+                box-shadow: 0 0 10px rgba(0, 188, 212, 0.5);
+                border-color: transparent;
+            }
+
+            /* Link Hover */
+            .link-hover:hover {
+                color: #00bcd4 !important;
+                text-decoration: none;
+            }
+
+            /* Link Arrow Animation */
+            .link-hover-arrow:hover .arrow-icon {
+                transform: translateX(5px);
+            }
+            
+            /* Heart pulse animation */
+            .heart-icon {
+                color: red;
+                fill: red;
+                animation: pulse 1s infinite;
+            }
+            
+            @keyframes pulse {
+                0% { transform: scale(1); }
+                50% { transform: scale(1.1); }
+                100% { transform: scale(1); }
+            }

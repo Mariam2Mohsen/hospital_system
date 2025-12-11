@@ -1,0 +1,56 @@
+/* .nav-bg {
+    background-color: #0d2c4e !important;
+}
+
+.text-hf-turquoise {
+    color: #00bcd4 !important;
+}
+
+.bg-hf-turquoise {
+    background-color: #00bcd4 !important;
+}
+
+.border-hf-turquoise {
+    border-color: #00bcd4 !important;
+} */
+
+
+ .logo-gradient-text {
+        background: linear-gradient(to right, #00BFA5, #00BCD4, #2196F3);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        font-weight: 800; /* Extra bold */
+        font-size: 1.5rem; /* Equivalent to text-2xl */
+    }
+    .logo-icon-bg {
+        background: linear-gradient(to bottom right, #00BFA5, #00BCD4, #2196F3);
+        width: 48px;
+        height: 48px;
+        border-radius: 0.5rem; /* Equivalent to rounded-2xl */
+        transition: all 0.5s ease;
+    }
+    .logo-icon-bg:hover {
+        transform: rotate(90deg) !important;
+    }
+    .scrolled-header {
+        background-color: rgba(255, 255, 255, 0.95) !important;
+        backdrop-filter: blur(10px);
+         box-shadow: 0 4px 10px ;rgba(0, 188, 212, 0.1);
+        transition: all 0.3s ease;
+    }
+    .btn-gradient {
+        background: linear-gradient(to right, #00BFA5, #00BCD4, #2196F3);
+        border: none;
+        color: white;
+        transition: all 0.3s;
+        font-weight: 600; /* Equivalent to font-semibold */
+    }
+    .btn-gradient:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 4px 8px rgba(0, 188, 212, 0.4);
+    }
+    .nav-link:hover {
+      background-color: #F0FFFF; /* A light teal/cyan shade for hover */
+      border-radius: 0.5rem;
+      color: #00BFA5 !important;
+    }
